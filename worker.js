@@ -242,6 +242,9 @@ const GPC = {
 'آيندهوفن':['#ed1c24','#ffffff'],'فينورد':['#e2001a','#ffffff'],'الجزيرة':['#e30613','#111111'],'شباب الأهلي':['#e30613','#ffffff'],'إنديبندينتي':['#e2001a','#ffffff'],'لوس أنجلوس إف سي':['#111111','#c39e6d']
 };
 
+/* شعارات الأندية الحقيقية (من ويكيبيديا، مصغّرة إلى 96 بكسل webp) */
+const CREST = /*@CRESTS*/{};
+
 /* يبني التلميحات حتى المستوى lv (1..7) من بيانات لاعب. تعمل في السيرفر والصفحة معاً. */
 function GP_clues(p, lv) {
   const CT = {'الأرجنتين':'أمريكا الجنوبية','البرازيل':'أمريكا الجنوبية','الأوروغواي':'أمريكا الجنوبية','كندا':'أمريكا الشمالية',
@@ -691,8 +694,14 @@ export default {
       return new Response(MANIFEST, { headers: { 'Content-Type': 'application/manifest+json' } });
     }
     if (u.pathname === '/gp.js') {          // بيانات خمّن اللاعب تُحمَّل عند فتح اللعبة فقط
-      const js = 'window.GP=' + JSON.stringify(GP) + ';window.GPC=' + JSON.stringify(GPC) + ';window.GP_clues=' + GP_clues.toString() + ';window.GP_near=' + GP_near.toString() + ';';
+      const js = 'window.GP=' + JSON.stringify(GP) + ';window.GPC=' + JSON.stringify(GPC) + ';window.GPCR=' + JSON.stringify(Object.keys(CREST)) + ';window.GP_clues=' + GP_clues.toString() + ';window.GP_near=' + GP_near.toString() + ';';
       return new Response(js, { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+    }
+    if (u.pathname.startsWith('/crest/')) {   // شعار نادٍ: /crest/<اسم النادي>.webp
+      let n = ''; try { n = decodeURIComponent(u.pathname.slice(7).replace(/\.webp$/, '')); } catch (e) {}
+      const b = Object.prototype.hasOwnProperty.call(CREST, n) ? CREST[n] : null;
+      if (!b) return new Response('not found', { status: 404 });
+      return new Response(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
     if (u.pathname === '/gsap.js') {
       return new Response(GSAP_JS, { headers: { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=604800' } });
