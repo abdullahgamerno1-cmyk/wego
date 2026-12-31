@@ -1,0 +1,2 @@
+let LK_JS = null;   // يُبنى مرة واحدة للصفحة
+const lkJs = () => LK_JS || (LK_JS = 'var __name=window.__name||(f=>f);const LK_T=' + LK_T + ',LK_U=' + LK_U + ',LK_H=' + LK_H + ';const LK_c=' + LK_c + ';const LK_free=' + LK_free + ';const LK_top=' + LK_top + ';const LK_CPU=' + JSON.stringify(LK_CPU) + ';\n' + [LK_new, LK_via, LK_opts, LK_start, LK_move, LK_miss, LK_cpu].map((f) => f.toString()).join('\n'));

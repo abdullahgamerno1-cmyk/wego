@@ -1,0 +1,11 @@
+{
+  "name": "wego-tools",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --cwd .. --port 8787 --ip 127.0.0.1"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,0 +1,28 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>WEGO · هدايا المدير</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:16px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(120% 80% at 50% 0%,#1d3b2a,#0b1410 70%);color:#f2f6f0;display:flex;justify-content:center;padding:24px 14px}
+main{width:100%;max-width:420px}h1{font-size:24px;margin:4px 0 2px}h1 b{color:#ffd45c}.sub{opacity:.75;margin:0 0 18px;font-size:14px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:14px;margin:10px 0 6px;opacity:.9}input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35);color:#fff;min-height:48px}
+input:focus{outline:2px solid #ffd45c;outline-offset:1px}.row{display:flex;gap:10px}.row>div{flex:1}
+button{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:14px;font:700 17px system-ui,sans-serif;background:#ffd45c;color:#2a1a00;cursor:pointer}button.alt{background:rgba(255,255,255,.12);color:#fff}button:disabled{opacity:.5}
+.who{display:none;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,212,92,.1);border:1px solid rgba(255,212,92,.35)}.who.on{display:flex}.who span{font-size:34px}.who b{display:block;font-size:18px}
+.msg{min-height:24px;margin-top:10px;font-size:15px}.msg.ok{color:#7ee08a}.msg.err{color:#ff8a8a}.hint{font-size:13px;opacity:.65;margin:8px 0 0}
+</style></head><body><main>
+<h1>🎁 هدايا <b>WEGO</b></h1><p class="sub">أرسل مستوى أو عملات للاعب في المزرعة السعيدة. تصله الهدية عندما يفتح مزرعته.</p>
+<div class="card"><label for="id">رمز صداقة اللاعب</label><input id="id" dir="ltr" maxlength="10" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="مثلاً a1b2c3d4e5">
+<button class="alt" id="find">ابحث عن اللاعب</button><div class="who" id="who"><span>🧑‍🌾</span><div><b id="wn"></b><small id="wl"></small></div></div><div class="msg" id="m1" role="status"></div></div>
+<div class="card"><div class="row"><div><label for="lv">المستوى الجديد</label><input id="lv" type="number" inputmode="numeric" min="0" max="100" placeholder="مثلاً 25"></div><div><label for="c">عملات</label><input id="c" type="number" inputmode="numeric" min="0" max="1000000" placeholder="مثلاً 5000"></div></div>
+<p class="hint">المستوى يرتفع فقط ولا ينزل. اترك أي خانة فارغة إذا ما تريدها.</p>
+<label for="pw">كلمة سر المدير</label><input id="pw" type="password" autocomplete="current-password" dir="ltr">
+<button id="send">إرسال الهدية</button><div class="msg" id="m2" role="status"></div></div>
+</main><script>
+const $=s=>document.querySelector(s),post=(p,b)=>fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const idv=()=>$('#id').value.trim().toLowerCase(),say=(el,t,ok)=>{el.textContent=t;el.className='msg '+(ok?'ok':'err')};
+$('#pw').value=sessionStorage.getItem('wg-adm')||'';
+$('#find').onclick=async()=>{const id=idv();$('#who').classList.remove('on');if(!/^[a-z0-9]{10}$/.test(id))return say($('#m1'),'الرمز يتكون من 10 حروف وأرقام');
+ try{const j=await post('/fm/pub',{id});if(j.none)return say($('#m1'),'ما لقينا مزرعة بهذا الرمز');const d=JSON.parse(j.d);$('#wn').textContent=d.nm||'مزارع';$('#wl').textContent='المستوى الحالي '+(d.lv|0)+' · العملات '+(d.coins|0);$('#who').classList.add('on');say($('#m1'),'',1)}catch(e){say($('#m1'),'تعذّر الاتصال، حاول مرة ثانية')}};
+$('#send').onclick=async()=>{const id=idv(),lv=+$('#lv').value||0,c=+$('#c').value||0,pw=$('#pw').value;
+ if(!/^[a-z0-9]{10}$/.test(id))return say($('#m2'),'اكتب رمز صداقة اللاعب أولاً');if(!lv&&!c)return say($('#m2'),'اكتب المستوى أو عدد العملات');if(!pw)return say($('#m2'),'اكتب كلمة سر المدير');
+ $('#send').disabled=true;try{const j=await post('/fm/gift',{id,pw,lv,c});if(j.ok){sessionStorage.setItem('wg-adm',pw);say($('#m2'),'✓ تم إرسال الهدية. تصل اللاعب عندما يفتح مزرعته.',1)}else say($('#m2'),j.e==='pw'?'كلمة السر غير صحيحة':j.e==='none'?'ما لقينا مزرعة بهذا الرمز':'تعذّر الإرسال، حاول مرة ثانية')}catch(e){say($('#m2'),'تعذّر الاتصال، حاول مرة ثانية')}$('#send').disabled=false};
+</script></body></html>

@@ -1,0 +1,24 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const D=__dirname+'/ex/';
+const mk=async(n)=>{const c=await b.newContext({...devices['iPhone 13']});await c.addInitScript(n=>{localStorage.setItem('wego-pf',JSON.stringify({n,av:'b1'}))},n);const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto('http://127.0.0.1:8787/');await p.waitForTimeout(700);if(await p.$('#okp'))await p.click('#okp');await p.waitForSelector('.gc.g8');await p.click('.gc.g8');await p.waitForSelector('#xmk');return p};
+const A=await mk('سالم'),B=await mk('فهد');
+await A.click('#xmk');await A.waitForSelector('.code');const code=(await A.textContent('.code')).trim();
+await B.fill('#code',code);await B.click('#xjn');await B.waitForSelector('#xiw');await A.waitForTimeout(800);await A.screenshot({path:D+'o_lobby.png'});
+await A.click('#xfm [data-f="2"]');await B.click('#xfm [data-f="3"]');await A.waitForTimeout(600);await A.screenshot({path:D+'o_lobby.png'});await A.click('#xigo');await A.waitForSelector('#xops .xopt');await B.waitForSelector('#xops .xopt');
+const pick=async(p,n,j)=>{for(let i=0;i<n;i++){await p.waitForSelector('#xops .xopt:not([disabled])',{timeout:20000});await p.waitForTimeout(250);const bs=await p.$$('#xops .xopt');await bs[(i+j)%bs.length].click();await p.waitForTimeout(550)}};
+await Promise.all([pick(A,11,0),pick(B,6,1)]);await A.waitForTimeout(500);await A.screenshot({path:D+'o_wait.png'});await B.screenshot({path:D+'o_b.png'});
+await B.click('#xlk');await B.click('#xpitch .xsl.on');await B.waitForTimeout(900);
+const lb=await B.evaluate(()=>({lk:XV.lk,btn:$('#xlk').textContent,toast:$('#wmsg').textContent}));const la=await A.evaluate(()=>({lk:XV.lk,toast:$('#wmsg').textContent}));
+await B.screenshot({path:D+'o_luck.png'});
+const again=await B.evaluate(()=>new Promise(r=>{emit('xluck',{sl:0});setTimeout(()=>r(XV.room.lx[1]&&XV.room.lx[1].sl),600)}));
+await pick(B,5,2);
+await A.waitForSelector('.xvs',{timeout:20000});await B.waitForSelector('.xvs');await B.waitForTimeout(1000);await B.screenshot({path:D+'o_vs.png'});
+await A.waitForSelector('.xmt',{timeout:20000});await A.waitForTimeout(9000);await A.screenshot({path:D+'o_m.png'});
+await A.click('#xsk');await B.click('#xsk');
+await A.waitForSelector('.xend',{timeout:40000});await B.waitForSelector('.xend',{timeout:40000});await A.waitForTimeout(600);
+const ra=await A.evaluate(()=>[XV.res.g,XV.res.w,$('.xend h2').textContent]),rb=await B.evaluate(()=>[XV.res.g,XV.res.w,$('.xend h2').textContent]);
+await B.screenshot({path:D+'o_endB.png'});
+// rematch
+const fs1=await Promise.all([A,B].map(p=>p.evaluate(()=>XV.f.join()+' '+$('.xvd,.xfs').className)));await B.click('#xfm [data-f="1"]');await B.waitForTimeout(500);
+await A.click('#xag');await A.waitForSelector('#xops .xopt',{timeout:10000});await B.waitForSelector('#xops .xopt',{timeout:10000});
+const n2=await B.evaluate(()=>XV.n.join(',')+' f '+XV.f.join());
+console.log(JSON.stringify({fs1,code,ra,rb,n2,lb,la,again}),A.errs,B.errs);await b.close()})();

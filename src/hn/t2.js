@@ -1,0 +1,20 @@
+// أونلاين: مضيف وصديق ومتفرج
+const {chromium,devices}=require('playwright');setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},95000).unref();const U=process.argv[2]||'http://127.0.0.1:8787/';(async()=>{const b=await chromium.launch(),D=__dirname+'/ex/o_';
+const mk=async n=>{const c=await b.newContext({...devices['iPhone 13']});await c.addInitScript(n=>localStorage.setItem('wego-pf',JSON.stringify({n,av:'b1'})),n);const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(U);await p.click('#okp');await p.waitForSelector('.gc.g10');await p.click('.gc.g10');await p.waitForSelector('#hmk');return p};
+const [A,B,C]=await Promise.all(['سالم','فهد','نورة'].map(mk)),ALL=[A,B,C];await A.click('#hmk');await A.waitForSelector('.code');const code=(await A.textContent('.code')).trim();for(const p of [B,C]){await p.fill('#code',code);await p.click('#hjn');await p.waitForSelector('#hnw')}
+await A.waitForTimeout(400);await A.screenshot({path:D+'lobby.png',fullPage:true});await A.click('#hngo');await Promise.all(ALL.map(p=>p.waitForSelector('#hnvs')));
+const st=p=>p.evaluate(()=>JSON.stringify([HV.a.seed,HV.a.own,HV.a.turn,HV.a.n,HN_sum(HV.a)]));const spec=await C.evaluate(()=>HV.spec);
+const cur=async()=>(await A.evaluate(()=>hnMine()))?[A,B]:[B,A];
+// غير صاحب الدور والمتفرج مرفوضان
+let [X,Y]=await cur();const rej=[];for(const p of [Y,C])rej.push(await p.evaluate(()=>emitP('hmove',{c:0,k:HV.g.ans[0][0]}).then(r=>r&&r.ok)));rej.push(await X.evaluate(()=>emitP('hmove',{c:12,k:-4}).then(r=>r&&r.ok)));
+// تخطي الشبكة: رفض ثم قبول
+const s0=await A.evaluate(()=>HV.a.seed);await X.click('#gdsk button');await Y.waitForSelector('#gdask');await Y.click('#gdask .alt');await X.waitForTimeout(400);const no=await A.evaluate(()=>HV.a.seed)===s0;await Y.click('#gdsk button');await X.waitForSelector('#gdask');await X.click('#gdask .btn:not(.alt)');await A.waitForFunction(s=>HV.a.seed!==s,s0);const sk=[no,(await A.evaluate(()=>HV.a.n))];
+// مباراة كاملة: أحدهما يسرق، وجواب خاطئ، وجواب ضعيف
+let same=true,steals=0,weak=0,t0=Date.now();for(let i=0;i<14&&Date.now()-t0<60000;i++){if(await A.evaluate(()=>HV.done))break;[X,Y]=await cur();const n=await A.evaluate(()=>HV.a.n);
+ const m=await X.evaluate(n=>{const a=HV.a,w=HV.side,c=[0,1,2,3,4,5,6,7,8].filter(c=>HN_can(a,w,c)),s=c.filter(i=>a.own[i]),i=(n%3===2&&s.length?s:c)[0],L=HV.g.ans[i],o=a.own[i],lv=k=>HN_lv(k,L);let k=L.find(k=>!a.used.includes(k)&&(!o||lv(k)>o.v)),t=o?'st':'ok';if(n===4&&s.length){const j=s.find(q=>HV.g.ans[q].some(k=>!a.used.includes(k)&&HN_lv(k,HV.g.ans[q])<=a.own[q].v));if(j!=null){const J=HV.g.ans[j];return[j,J.find(k=>!a.used.includes(k)&&HN_lv(k,J)<=a.own[j].v),'weak']}}if(n===5){k=GD.findIndex((q,k)=>q[5]&&!L.includes(k)&&!a.used.includes(k));t='bad'}return[i,k,t]},n);
+ if(m[2]==='st')steals++;if(m[2]==='weak')weak++;await X.click(`.gdx[data-i="${m[0]}"]`);await X.waitForSelector('#gdq');if(n===2)await X.screenshot({path:D+'sheet.png'});await X.evaluate(k=>hnPick(k),m[1]);await Promise.all(ALL.map(p=>p.waitForFunction(n=>HV.a.n>n||HV.done,n)));if(n===6){await A.waitForTimeout(1100);await Promise.all([X.screenshot({path:D+'x.png'}),Y.screenshot({path:D+'y.png'})])}
+ const r=await Promise.all(ALL.map(st));if(new Set(r).size!==1)same=false}
+await Promise.all(ALL.map(p=>p.waitForSelector('.gdend',{timeout:9000})));const res=await Promise.all(ALL.map(p=>p.evaluate(()=>[$('.gdend h2').textContent,HN_sum(HV.a).join('-'),HV.a.n].join(' '))));await C.screenshot({path:D+'end.png',fullPage:true});
+// مباراة ثانية ومغادرة الصديق
+await A.click('#gdag');await A.waitForSelector('#hngo');await A.click('#hngo');await Promise.all(ALL.map(p=>p.waitForSelector('#hnvs')));await B.evaluate(()=>{leaveAll();hub()});await A.waitForSelector('.gdend',{timeout:9000});const left=await A.$eval('.gdend h2',e=>e.textContent);
+console.log(JSON.stringify({spec,rej,sk,same,steals,weak,res,left}),A.errs,B.errs,C.errs);await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)});

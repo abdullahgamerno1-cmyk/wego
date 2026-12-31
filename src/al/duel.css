@@ -1,0 +1,6 @@
+/* أعلى لو أقل: مواجهة أونلاين */
+.aldu .hntb{margin:8px 0 2px}.aldu .hntb i{background:var(--hi);transition-duration:.1s}.aldu .hntb i.low{background:#f0405e}.aldu .hnvs>i.low{background:#f0405e;color:#fff}
+.aldu .alq{margin:4px 0 10px;font-size:25px;min-height:2.6em}.aldu .alc{min-height:256px;position:relative;transition:transform .12s,box-shadow .12s}.aldu .alc.pick{box-shadow:0 0 0 5px #fff,0 6px 0 5px #b35200;transform:translate3d(0,-3px,0)}
+.aldw{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:3}.aldw>*{box-shadow:0 0 0 3px #fff;border-radius:50%}
+.aldt{text-align:center;font:800 19px/1.4 Changa,sans-serif;color:var(--on);min-height:1.4em;margin:20px 0 6px}
+@media (max-width:380px){.aldu .alq{font-size:21px;margin-bottom:8px}.aldu .alc{min-height:218px}}
