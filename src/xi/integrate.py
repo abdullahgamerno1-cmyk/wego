@@ -1,0 +1,20 @@
+# يضيف تشكيلة الأحلام إلى page.html (بعد إضافة المزرعة)
+S=SRC
+s=open(S+'page.html').read()
+css=open(S+'xi/xi.css').read();js=open(S+'xi/client.js').read()+'\n'+open(S+'xi/auction.js').read()
+def R(a,b,cnt=1):
+    global s
+    assert s.count(a)==cnt,(s.count(a),a[:90])
+    s=s.replace(a,b)
+R('</style><script src="/gsap.js">',css+'</style><script src="/gsap.js">')
+R('/* بطاقة كرات الصندوق في الرئيسية: كرات حقيقية تتحرك وتتصادم */',js+'\n\n/* بطاقة كرات الصندوق في الرئيسية: كرات حقيقية تتحرك وتتصادم */')
+R("go:fmOpen}];","go:fmOpen},\n  {n:'تشكيلة الأحلام',d:'اختر خطتك وابنِ تشكيلتك من نجوم الكرة: لكل مركز 4 بطاقات تختار منها، ثم تُلعب المباراة ونعرف الفائز. ضد الكمبيوتر أو صديقك أونلاين.',art:xiMiniArt(),on:1,go:xiMenu},\n  {n:'المزاد',d:'معك 100 مليون: زايد على خصمك في 11 مركزاً. الفائز يأخذ النجم والخاسر يأخذ لاعباً مخفياً قد يطلع نجماً أو عادياً، ثم تُلعب المباراة. ضد الكمبيوتر أو صديقك أونلاين.',art:auArt(),on:1,go:auMenu}];")
+R("if(r.game==='gd')return gdRoute(prev,r);","if(r.game==='gd')return gdRoute(prev,r);if(r.game==='xi')return xiRoute(prev,r);if(r.game==='au')return auRoute(prev,r);")
+R("if(R&&R.game==='gd'){if(R.status==='lobby')gdLobbyList();else gdVs()}","if(R&&R.game==='gd'){if(R.status==='lobby')gdLobbyList();else gdVs()}if(R&&R.game==='xi'){if(R.status==='lobby')xiLobbyList();else xiNames()}if(R&&R.game==='au'){if(R.status==='lobby')xiLobbyList();else auNames()}")
+R("else if(q('.gdg,#gdl'))t='gd';","else if(q('.xig'))t='xi';else if(q('.gdg,#gdl'))t='gd';")
+R("R.game==='gd'?'gd':'quiz';","R.game==='gd'?'gd':R.game==='xi'||R.game==='au'?'xi':'quiz';")
+R("try{clearInterval(DS.tm)}catch(e){}","try{xiStop();XV.room=null;XV.mode=''}catch(e){}try{clearInterval(DS.tm)}catch(e){}")
+R(".gdx,.gdsug li,.gdhb');",".gdx,.gdsug li,.gdhb,.xopt,.abt button');")
+R("class='no'>0${i+1}<","class='no'>${i<9?'0':''}${i+1}<")
+open(S+'page.html','w').write(s)
+print('xi ok',len(s))

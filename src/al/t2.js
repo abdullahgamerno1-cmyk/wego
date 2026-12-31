@@ -1,0 +1,24 @@
+// أعلى لو أقل أونلاين: مضيف وصديق ومتفرج
+const {chromium,devices}=require('playwright');setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},115000).unref();const U=process.argv[2]||'http://127.0.0.1:8787/',SC=+(process.argv[3]||1);(async()=>{const b=await chromium.launch(),D=__dirname+'/ex/o_';
+const mk=async(n,i)=>{const c=await b.newContext({...devices[i===1?'iPhone SE':'iPhone 13'],deviceScaleFactor:SC});await c.addInitScript(n=>localStorage.setItem('wego-pf',JSON.stringify({n,av:n==='فهد'?'b2':'b1'})),n);const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(U);await p.click('#okp');await p.waitForSelector('.gc.g12');await p.click('.gc.g12');await p.waitForSelector('#almk');return p};
+const [A,B,C]=await Promise.all(['سالم','فهد','نورة'].map(mk)),ALL=[A,B,C];await A.waitForTimeout(500);await A.screenshot({path:D+'menu.png',fullPage:true});await A.click('#almk');await A.waitForSelector('.code');const code=(await A.textContent('.code')).trim();for(const p of [B,C]){await p.fill('#code',code);await p.click('#aljn');await p.waitForSelector('#alw')}
+await A.waitForTimeout(400);const th=await C.evaluate(()=>[document.body.dataset.t,document.body.dataset.p].join());await A.screenshot({path:D+'lobby.png',fullPage:true});await A.click('#algo');await Promise.all(ALL.map(p=>p.waitForSelector('.aldu .alc')));await A.waitForTimeout(700);await A.screenshot({path:D+'q.png'});
+const st=p=>p.evaluate(()=>({n:ALD.room.n,ph:ALD.room.ph,sc:ALD.room.sc.join('-'),win:alWin(ALD.room.q)}));const phase=(ph,n)=>Promise.all(ALL.map(p=>p.waitForFunction(([ph,n])=>ALD.room.ph===ph&&ALD.room.n>=n,[ph,n],{timeout:16000})));
+// قيم غريبة، ومتفرج، وسؤال قديم
+const rej=[];const em=(p,d)=>p.evaluate(d=>emitP('alpick',d).then(r=>r&&r.ok),d);rej.push(await em(C,{n:0,w:'a'}));for(const d of [{n:3,w:'a'},{n:0,w:'z'},{n:0,w:null},{n:'0',w:'a'}])rej.push(await em(A,d));
+let w=(await st(A)).win,l=w==='a'?'b':'a';await A.click(`.alc[data-w="${w}"]`);await B.waitForFunction(()=>ALD.room.dn[0]);rej.push(await em(A,{n:0,w:l}));const leak=await B.evaluate(()=>JSON.stringify(R).includes('"pk"'));await A.waitForTimeout(350);await Promise.all([A.screenshot({path:D+'wait.png'}),B.screenshot({path:D+'hurry.png'})]);
+await B.click(`.alc[data-w="${w}"]`);await phase('r',1);const sc=[(await st(C)).sc];await A.waitForTimeout(600);await Promise.all([A.screenshot({path:D+'r1.png'}),B.screenshot({path:D+'r1b.png'}),C.screenshot({path:D+'r1c.png'})]);
+// 2: غلط وصح
+await phase('q',1);w=(await st(A)).win;l=w==='a'?'b':'a';await A.waitForTimeout(450);await A.click(`.alc[data-w="${l}"]`);await B.click(`.alc[data-w="${w}"]`);await phase('r',2);sc.push((await st(A)).sc);await A.waitForTimeout(600);await A.screenshot({path:D+'r2.png'});
+// 3: لا أحد يجاوب، السيرفر يكشف
+await phase('q',2);const t0=Date.now();await phase('r',3);const sec=((Date.now()-t0)/1000).toFixed(1);sc.push((await st(A)).sc);
+// الباقي بالتناوب حتى التعادل ثم سؤال حاسم: الآن 2-3
+const plan={3:[1,0],4:[0,1],5:[1,0],6:[0,1],7:[1,0],8:[0,1],9:[1,null]};let gold=0,ends=0;const eq=async()=>new Set(await Promise.all(ALL.map(p=>p.evaluate(()=>JSON.stringify([ALD.room.sc,ALD.room.n,$('#alq').textContent,[...document.querySelectorAll('.alc strong')].map(e=>e.textContent)]))))).size===1;let same=true;
+for(let n=3;n<15;n++){await Promise.all(ALL.map(p=>p.waitForFunction(n=>ALD.room.ph==='end'||(ALD.room.ph==='q'&&ALD.room.n===n),n,{timeout:16000})));let s=await st(A);if(s.ph==='end')break;await A.waitForTimeout(100);if(!await eq())same=false;w=s.win;l=w==='a'?'b':'a';const [x,y]=s.sc.split('-').map(Number);
+ // n=9: اجعلها تعادلاً إن أمكن، وبعدها A يحسم
+ // n=9: المتأخر بنقطة يجاوب أولاً والاثنان صح = تعادل، ثم سؤال حاسم يأخذه سالم
+ let L=[[A,l],[B,l]];if(n<9){if(x<=y)L[0][1]=w;else L[1][1]=w}else if(n===9){L=[[A,w],[B,w]];if(y<x)L.reverse()}else{gold++;L[0][1]=w;await A.waitForTimeout(500);await A.screenshot({path:D+'gold.png'})}
+ for(const [p,v] of L)await em(p,{n,w:v})}
+await Promise.all(ALL.map(p=>p.waitForSelector('.gdend',{timeout:16000})));await A.waitForTimeout(800);const res=await Promise.all(ALL.map(p=>p.evaluate(()=>[$('.gdend h2').textContent,$('.gdbig').textContent,ALD.room.n,[...document.querySelectorAll('.gdend .lb i')].map(e=>e.textContent).join('-'),Math.max(0,document.documentElement.scrollWidth-innerWidth)].join(' '))));await Promise.all([A.screenshot({path:D+'end.png'}),B.screenshot({path:D+'endb.png'})]);
+await A.click('#alre');await Promise.all(ALL.map(p=>p.waitForFunction(()=>!ALD.done&&ALD.room.n===0&&!$('.gdend'))));await B.evaluate(()=>{leaveAll();hub()});await A.waitForSelector('.gdend',{timeout:9000});const left=await A.$eval('.gdend h2',e=>e.textContent);const clean=await B.evaluate(()=>[ALD.ti,ALD.room].join());
+console.log(JSON.stringify({th,rej,leak,sc,sec,same,gold,res,left,clean}),A.errs,B.errs,C.errs);await b.close()})().catch(e=>{console.log('FAIL',e.message.slice(0,500));process.exit(1)});

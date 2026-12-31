@@ -1,1 +1,8 @@
 .wrangler/
+node_modules/
+__pycache__/
+src/**/ex/
+src/page.html
+src/.worker.tmp.js
+.dev.vars
+.env

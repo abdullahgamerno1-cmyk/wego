@@ -1,0 +1,8 @@
+// شاشة صغيرة (iPhone SE): حفظ الخطة بعد إعادة التحميل، ولا بطاقات خارج الملعب
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone SE']});await c.addInitScript(()=>localStorage.setItem('wego-pf',JSON.stringify({n:'سالم',av:'b1'})));const p=await c.newPage(),e=[];p.on('pageerror',x=>e.push(x.message));
+const open=async()=>{await p.waitForTimeout(800);if(await p.$('#okp'))await p.click('#okp');await p.waitForSelector('.gc.g8',{timeout:10000});await p.click('.gc.g8');await p.waitForSelector('#xfm')};
+await p.goto('http://127.0.0.1:8787/');await open();await p.click('#xfm [data-f="2"]');await p.goto('http://127.0.0.1:8787/');await open();
+console.log('saved',await p.evaluate(()=>[document.querySelector('#xfm [aria-checked=true]').dataset.f,document.documentElement.scrollWidth-innerWidth].join()));
+await p.click('#xso');for(let i=0;i<11;i++){await p.waitForSelector('#xops .xopt:not([disabled])');await p.waitForTimeout(250);await p.evaluate(()=>xiPick(0));await p.waitForTimeout(550)}
+const r=await p.evaluate(()=>{const P=$('#xpitch').getBoundingClientRect(),a=[...document.querySelectorAll('#xpitch .xmc')].map(x=>x.getBoundingClientRect());let o=0,ov=0;a.forEach((q,i)=>{if(q.left<P.left-1||q.right>P.right+1)o++;a.forEach((w,j)=>{if(j>i&&Math.min(q.right,w.right)-Math.max(q.left,w.left)>8&&Math.min(q.bottom,w.bottom)-Math.max(q.top,w.top)>14)ov++})});return{cards:a.length,out:o,overlap:ov}});
+console.log(JSON.stringify(r),e);await p.screenshot({path:__dirname+'/ex/se.png'});await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)});

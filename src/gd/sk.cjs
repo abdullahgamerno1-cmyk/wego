@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');const U=process.argv[2]||'http://127.0.0.1:8787/';
+(async()=>{const b=await chromium.launch();const errs=[];const mk=async n=>{const c=await b.newContext({viewport:{width:393,height:852},deviceScaleFactor:2,isMobile:true,hasTouch:true});const p=await c.newPage();p.on('pageerror',e=>errs.push(n+':'+e.message));await p.addInitScript(n=>localStorage.setItem('wego-pf',JSON.stringify({n,av:'b1'})),n);await p.goto(U);if(await p.$('#okp'))await p.click('#okp');await p.click('.gc.g6');await p.waitForSelector('#gmk');return p};
+const [h,g]=await Promise.all([mk('سالم'),mk('فهد')]);await h.click('#gmk');await h.waitForSelector('.code');await g.fill('#code',await h.textContent('.code'));await g.click('#gjn');await h.waitForSelector('#gdgo:not([disabled])');await h.click('#gdgo');await h.waitForSelector('#gdsk .btn');await g.waitForSelector('#gdsk .btn');
+const seed=()=>h.evaluate(()=>GDV.room.seed),T=p=>p.evaluate(()=>(document.querySelector('#wmsg')||{}).textContent);const s0=await seed();const sc=()=>h.evaluate(()=>Object.values(P).map(p=>p.sc||0).join());
+await h.waitForTimeout(1200);const end0=await h.evaluate(()=>GDV.room.end);
+await h.click('#gdsk .btn');await g.waitForSelector('#gdask');await h.waitForSelector('.gdskw');await g.waitForTimeout(600);await h.screenshot({path:'gd/k1.png'});await g.screenshot({path:'gd/k2.png'});console.log('timer kept',end0===await h.evaluate(()=>GDV.room.end));
+await h.click('.gdskw button');await h.waitForTimeout(400);console.log('cancel',!(await g.$('#gdask')),'toast:',await T(h));
+await h.click('#gdsk .btn');await g.waitForSelector('#gdask');await g.click('#gdask .btn.alt');await h.waitForTimeout(400);console.log('refused toast:',await T(h),'same',s0===await seed());
+await h.click('#gdsk .btn');await h.waitForTimeout(400);console.log('cooldown:',await T(h),!(await g.$('#gdask')));
+// الخصم فاتح لوحة البحث وقت الطلب
+const who=await h.evaluate(()=>GDV.room.turn===me.id)?h:g,ot=who===h?g:h;await who.click('.gdx[data-i="0"]');await who.waitForSelector('#gdq');
+if(ot===h){await g.click('#gdcl');await g.click('#gdsk .btn');await h.waitForSelector('#gdask');await h.click('#gdask .btn')}else{await g.click('#gdsk .btn');await h.waitForSelector('#gdask');await h.waitForTimeout(500);await h.screenshot({path:'gd/k3.png'});await h.click('#gdask .btn')}
+await h.waitForFunction(s=>GDV.room.seed!==s,s0,{timeout:5000});await h.waitForTimeout(900);console.log('skipped: seeds eq',await h.evaluate(()=>GDV.room.seed)===await g.evaluate(()=>GDV.room.seed),'sheet',!!(await h.$('#gdsh')),'ask',!!(await h.$('#gdask')),'scores',await sc(),'toast',await T(h),'empty',await h.evaluate(()=>GDV.room.own.every(x=>!x)),'btn',await h.isVisible('#gdsk .btn'));
+await g.screenshot({path:'gd/k4.png'});
+await g.click('#gdsk .btn');await h.waitForSelector('#gdask');await h.evaluate(()=>leaveAll());await h.waitForTimeout(500);console.log('ask gone after leaving',!(await h.$('#gdask')));console.log('errs',errs);await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})
